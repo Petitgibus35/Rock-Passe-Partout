@@ -1,0 +1,31 @@
+{
+    "pixelArt": true,
+    "rectangles": [
+        {"x":  0, "y":  0, "w": 16, "h": 16},
+        {"x": 16, "y":  0, "w": 16, "h": 16},
+        {"x": 32, "y":  0, "w": 16, "h": 16},
+        {"x": 48, "y": 0, "w": 16, "h": 16},
+        {"x":  0, "y": 16, "w": 16, "h": 16},
+        {"x": 16, "y": 16, "w": 16, "h": 16},
+        {"x": 32, "y": 16, "w": 16, "h": 16},
+        {"x": 48, "y": 16, "w": 16, "h": 16},
+        {"x":  0, "y": 32, "w": 16, "h": 16},
+        {"x": 16, "y": 32, "w": 16, "h": 16},
+        {"x": 32, "y": 32, "w": 16, "h": 16},
+        {"x": 48, "y": 32, "w": 16, "h": 16}
+    ],
+    "groups": [
+        {"name": "hero", "frames": [0]},
+        {"name": "weapon_hero", "frames": [1]},
+        {"name": "weapon_ground", "frames": [2]},
+        {"name": "bag", "frames": [3]},
+        {"name": "key", "frames": [4]},
+        {"name": "pillar", "frames": [5]},
+        {"name": "helmet", "frames": [6]},
+        {"name": "key_hero", "frames": [7]},
+        {"name": "crystal", "frames": [8]},
+        {"name": "crate", "frames": [9]},
+        {"name": "ghost", "frames": [10]},
+        {"name": "shield", "frames": [11]}        
+    ]
+}

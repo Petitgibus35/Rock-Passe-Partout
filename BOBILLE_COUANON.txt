@@ -1,0 +1,8 @@
+Depuis la soutenance ont été ajoutés:
+- L'affichage du timer
+- Le grisage de la partie jeu ou boutons en jeu pour permettre une meilleure compréhension du joueur 
+- Quand la page solution est quittée la grille quittée depuis l'onglet de solution est conservée et la partie n'est plus reset, le timer est lui aussi est conservé.
+
+Les touches de déplacement sont "z", "q", "s" et "d". Pour les rotations "a" à gauche et "e" à droite. Sur la page du jeu pour naviguer dans les menus de la game, appuyer sur "l" pour revenir au jeu appuyer à nouveau sur "l".
+
+Bon jeu !!

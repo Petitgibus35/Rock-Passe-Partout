@@ -1,17 +1,12 @@
-
 set(NAME application)
-add_executable(${NAME})
 
-file(GLOB_RECURSE
-    PROJECT_SOURCE_FILES CONFIGURE_DEPENDS
-    "src/*.cpp" "src/*.c"
-)
-file(GLOB_RECURSE
-    PROJECT_HEADER_FILES CONFIGURE_DEPENDS
-    "src/*.hpp" "src/*.h"
-)
+if (WIN32 AND BUILD_GUI)
+    add_executable(${NAME} WIN32)
+else()
+    add_executable(${NAME})
+endif()
 
-target_compile_features(${NAME} PUBLIC cxx_std_20)
+target_compile_features(${NAME} PUBLIC c_std_11)
 target_compile_definitions(${NAME} PUBLIC _CRT_SECURE_NO_WARNINGS)
 
 if(CMAKE_COMPILER_IS_GNUCC OR CMAKE_COMPILER_IS_GNUCXX)
@@ -19,15 +14,39 @@ if(CMAKE_COMPILER_IS_GNUCC OR CMAKE_COMPILER_IS_GNUCXX)
 endif()
 
 target_sources(${NAME} PRIVATE
-    ${PROJECT_SOURCE_FILES}
-    ${PROJECT_HEADER_FILES}
-)
-
-set_property(GLOBAL PROPERTY PREDEFINED_TARGETS_FOLDER "cmake_targets")
-set_property(GLOBAL PROPERTY USE_FOLDERS ON)
-source_group(TREE "${CMAKE_CURRENT_SOURCE_DIR}/src"
-    PREFIX "sources"
-    FILES ${PROJECT_SOURCE_FILES} ${PROJECT_HEADER_FILES}
+    "src/main.c"
+    "src/settings.h"
+    "src/common/common.h"
+    "src/common/ui_style.h"
+    "src/common/ui_style.c"
+    "src/common/assets.c"
+    "src/common/assets.h"
+    "src/game/input.c"
+    "src/game/input.h"
+    "src/game/scene.c"
+    "src/game/scene.h"
+    "src/game/ui/game_ui_manager.c"
+    "src/game/ui/game_ui_manager.h"
+    "src/game/ui/game_title_page.c"
+    "src/game/ui/game_title_page.h"
+    "src/game/ui/game_settings_page.c"
+    "src/game/ui/game_settings_page.h"
+    "src/game/game_graphics.h"
+    "src/game/game_graphics.c"
+    "src/game/core/game_core.c"
+    "src/game/core/game_core.h"
+    "src/game/core/solver.c"
+    "src/game/core/solver.h"
+    "src/game/core/hashmap.c"
+    "src/game/core/hashmap.h"
+    "src/game/game_config.c"
+    "src/game/game_config.h"
+    "src/game/ui/game_play_page.c"
+    "src/game/ui/game_play_page.h"
+    "src/game/ui/game_solution_page.c"
+    "src/game/ui/game_solution_page.h"
+    "src/game/ui/game_victory_page.c"
+    "src/game/ui/game_victory_page.h"
 )
 
 find_library(MATH_LIBRARY m)
@@ -42,10 +61,7 @@ target_link_libraries(${NAME} PRIVATE
     SDL3::SDL3
     SDL3_image::SDL3_image
     SDL3_ttf::SDL3_ttf
-    SDL3_mixer::SDL3_mixer
-    box2d::box2d
     engine
-    # SDL2_mixer::SDL2_mixer
 )
 
 #-------------------------------------------------------------------------------
@@ -54,28 +70,16 @@ target_link_libraries(${NAME} PRIVATE
 target_include_directories(
     ${NAME} PUBLIC
     "src"
-    "${THIRD_PARTY_IM_GUI_DIR}"
-    "${THIRD_PARTY_IM_GUI_DIR}/backends"
 )
 
 #-------------------------------------------------------------------------------
 # Copy DLL and files
 
-if(MSVC)
-    function(copy_dll PATH_TO_DLL)
-        foreach(CONFIG ${CMAKE_CONFIGURATION_TYPES})
-            message(STATUS "[INFO] Copy: " ${PATH_TO_DLL} " to " ${CONFIG})
-            file(
-                COPY ${PATH_TO_DLL}
-                DESTINATION "${CMAKE_SOURCE_DIR}/_bin/${CONFIG}"
-            )
-        endforeach(CONFIG)
-    endfunction()
-    #copy_dll("${THIRD_PARTY_SDL3_DIR}/lib/x64/SDL3.dll")
-    #copy_dll("${THIRD_PARTY_SDL3_IMAGE_DIR}/lib/x64/SDL3_image.dll")
-    #copy_dll("${THIRD_PARTY_SDL3_TTF_DIR}/lib/x64/SDL3_ttf.dll")
-    copy_dll("${THIRD_PARTY_SDL3_DIR}/bin/SDL3.dll")
-    copy_dll("${THIRD_PARTY_SDL3_IMAGE_DIR}/bin/SDL3_image.dll")
-    copy_dll("${THIRD_PARTY_SDL3_TTF_DIR}/bin/SDL3_ttf.dll")
-    copy_dll("${THIRD_PARTY_SDL3_MIXER_DIR}/bin/SDL3_mixer.dll")
+if(WIN32)
+    # Use the imported target file locations so this works with vcpkg, installer, etc.
+    add_custom_command(TARGET ${NAME} POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different $<TARGET_FILE:SDL3::SDL3> $<TARGET_FILE_DIR:${NAME}>
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different $<TARGET_FILE:SDL3_image::SDL3_image> $<TARGET_FILE_DIR:${NAME}>
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different $<TARGET_FILE:SDL3_ttf::SDL3_ttf> $<TARGET_FILE_DIR:${NAME}>
+    )
 endif()

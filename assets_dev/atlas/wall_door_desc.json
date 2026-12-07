@@ -1,0 +1,13 @@
+{
+    "pixelArt": true,
+    "rectangles": [
+        {"x":  0, "y":  0, "w": 16, "h": 16},
+        {"x": 16, "y":  0, "w": 16, "h": 16}
+        
+    ],
+    "groups": [
+        {"name": "wall", "frames": [0]},
+        {"name": "door", "frames": [1]}
+              
+    ]
+}

@@ -1,62 +1,49 @@
-# Super Pixel Smash project
+# SDL3 Template
 
-Super pixel smash is a video game developed in C/C++. The code available in this directory corresponds to the basecode of the end-of-year project at ESIEA in 2025. 
+[![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-## License
+A small SDL3-based 2D engine and demo application.  
+This repository provides a reusable game engine (`engine/`) and a sample application (`application/`) demonstrating UI, sprite sheets, input handling, scenes, and resource management.
 
-All code produced for this project is licensed under the [MIT license](/LICENSE.md). It uses the [SDL3](https://github.com/libsdl-org/SDL), [SDL3_image](https://github.com/libsdl-org/SDL_image), [SDL3_mixer](https://github.com/libsdl-org/SDL_mixer), [SDL3_ttf](https://github.com/libsdl-org/SDL_ttf), [Box2D](https://github.com/erincatto/box2d), [ImGui](https://github.com/ocornut/imgui) and [entt](https://github.com/skypjack/entt) libraries.
+## Features
 
-Game asset licenses are available in the assets folder.
+- Minimal 2D engine in C using SDL3, SDL3_image, SDL3_ttf and cJSON.
+- UI system with buttons, lists, labels, layouts and anchor-based positioning.
+- Sprite sheet support, including 9-slice scaling and pixel-art rendering.
+- Demo application showcasing scenes, runtime settings and UI composition.
+- Clean project layout suitable as a template for new SDL3 projects.
+- Built-in asset obfuscation system:
+  * Source assets are placed in `assets_dev/`.
+  * The build system can automatically generate obfuscated copies.
+  * Obfuscated assets are written to `assets/` and can be loaded normally via the `AssetManager`.
 
+## Recommended Build Setup
 
-## Building
+The recommended way to build the project is:
 
-### Building for Visual Studio (Windows)
+- Visual Studio 2026 (or newer)
+- CMake version 4.1.2 or higher
 
-This project was developed for Windows under Visual Studio.
-To compile this project, make sure you have correctly installed the following tools:
-- [Visual Studio](https://visualstudio.microsoft.com/) with "Desktop Development in C++" option,
-- [CMake](https://cmake.org/download/).
+### Steps
 
-Rename the ``build_vs.txt`` file to ``build_vs.bat`` and double-click on this file to run the script.
-The Visual Studio solution is created in the ``_build_vs`` folder.
+1. Clone the repository
+2. Open the folder in Visual Studio 2026. Visual Studio automatically detects CMake projects.
+3. Build and run the project from the IDE.
 
-If you wish to compile the project manually, you can run the following commands:
-```
-mkdir _build_vs
-cd _build_vs
-cmake .. -G "Visual Studio 17 2022" -A x64
-cmake --build . --config Release
-```
+## Project layout
 
-### Building for linux
+- `engine/` — static library with engine core: renderer, asset manager, UI components, utilities.
+- `application/` — demo application (main, scenes, UI pages, asset registration).
+- `third_party/` — optional local copies of SDL3 and cJSON used by MSVC builds.
+- `assets_dev/` — images, sprite sheets and data used by the demo.
 
-> TODO: Find a solution for the SDL3 library.
+## Third-party libraries used
 
-Use the following commands to install project dependencies:
-```
-sudo apt install cmake
-```
-To create the project with CMake, run the following commands:
-```
-mkdir _build_linux _build_linux/debug
-cd _build_linux/debug
-cmake ../.. -DCMAKE_BUILD_TYPE=Debug
-```
-You can then compile the project from the `_build_linux/debug` folder with either of the following two commands:
-```
-cmake --build .
-cmake --build . --clean-first
-```
-Again from the `_build_linux/debug` folder, you can run the binary with the following line
-```
-../../_bin/Debug/application
-```
-To run valgrind, use
-```
-valgrind --leak-check=full --show-leak-kinds=all ../../_bin/Debug/application
-```
+- [SDL3](https://github.com/libsdl-org/SDL)
+- [SDL3_image](https://github.com/libsdl-org/SDL_image)
+- [SDL3_ttf](https://github.com/libsdl-org/SDL_ttf)
+- [cJSON](https://github.com/DaveGamble/cJSON)
 
 ## License
 
-All code produced for this project is licensed under the [MIT license](/LICENSE.md).
+This project is provided under the MIT License. See `LICENSE.md`.
